@@ -27,3 +27,10 @@ TO-DO.md
 Garces_Resume.pdf
 Cartographic Design System.pdf
 design-review.md
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+__pycache__/
