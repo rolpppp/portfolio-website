@@ -6,6 +6,7 @@ import { TownDemo } from "@/components/ui/TownDemo";
 import { MaskToggles } from "@/components/ui/MaskToggles";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { asset } from "@/lib/asset";
+import { structured } from "@/data/structured";
 import { aigri, credentials, jobs, person, skills, systems, thesis, waterback } from "@/data/portfolio";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -19,6 +20,7 @@ function Ledger({ rows }: { rows: readonly (readonly [string, string])[] }) {
 export default function Page() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured).replace(/</g, "\\u003c") }} />
       <a className="skip" href="#experience">Skip to experience</a>
       <CanvasShell />
       <SmoothScroll />
@@ -108,6 +110,8 @@ export default function Page() {
 
         <section id="contact">
           <div className="col panel">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="portrait" src={asset("rolf-garces-portrait.webp")} width={640} height={800} loading="lazy" alt="Rolf Genree L. Garces, smiling, in a dark suit and open white collar" />
             <h2><a href={`mailto:${person.email}`}>{person.email}</a></h2>
             <p className="body">{person.location}. Open to remote work.</p>
             <p className="links"><a href={resume}>Resume</a><a href={person.linkedin}>LinkedIn</a><a href={person.github}>GitHub</a><a href="#ridge">Return to the ridge</a></p>
