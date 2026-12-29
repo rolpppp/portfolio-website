@@ -66,6 +66,7 @@ h2 + .job { margin-top: 9vh; }
 #contact { padding-block: 30vh 22vh; min-height: 100svh; }
 #contact h2 { font-size: min(8vw, clamp(38px, 4.1vw, 62px)); }
 #contact h2 a { white-space: nowrap; }
+.portrait { width: clamp(132px, 13vw, 184px); height: auto; margin-bottom: 28px; }
 
 /* Figures */
 .ledger { margin-top: 24px; }

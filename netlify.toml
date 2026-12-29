@@ -16,3 +16,14 @@
   for = "/terrain/*"
   [headers.values]
     Cache-Control = "public, max-age=86400"
+
+# Addresses the old site used, which search engines still hold
+[[redirects]]
+  from = "/assets/images/profile.png"
+  to = "/rolf-garces.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/favicon.svg"
+  to = "/icon.svg"
+  status = 301
