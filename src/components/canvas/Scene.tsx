@@ -1,6 +1,6 @@
 "use client";
 import { Suspense, useEffect, useState } from "react";
-import { Canvas } from "@react-three/fiber";
+import { Canvas, useThree } from "@react-three/fiber";
 import { useTexture } from "@react-three/drei";
 import { CameraRig } from "./CameraRig";
 import { RidgeTerrain, terrainMaps } from "./RidgeTerrain";
@@ -15,8 +15,16 @@ import { DroneFlight } from "./DroneFlight";
 const DPR: [number, number] = [1, 1.5];
 const GL = { antialias: false, powerPreference: "high-performance", alpha: false } as const;
 
+/** Compiles every scene's shaders before the reveal, so scrolling never waits on one. */
 function Ready({ onReady }: { onReady: () => void }) {
-  useEffect(() => { const id = requestAnimationFrame(() => requestAnimationFrame(onReady)); return () => cancelAnimationFrame(id); }, [onReady]);
+  const gl = useThree((s) => s.gl), scene = useThree((s) => s.scene), camera = useThree((s) => s.camera);
+  useEffect(() => {
+    let live = true;
+    const show = () => { if (live) requestAnimationFrame(() => requestAnimationFrame(() => live && onReady())); };
+    const limit = setTimeout(show, 8000); // never hold the page for a slow driver
+    gl.compileAsync(scene, camera).catch(() => {}).then(() => { clearTimeout(limit); show(); });
+    return () => { live = false; clearTimeout(limit); };
+  }, [gl, scene, camera, onReady]);
   return null;
 }
 
